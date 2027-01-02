@@ -1,5 +1,6 @@
 import express from 'express';
 import transactionsRouter from './routes/transactions.js';
+import potsRouter from './routes/pots.js'; 
 import { db } from './db/index.js';          
 import { categories } from './db/schema.js';
 const app = express();
@@ -15,4 +16,5 @@ app.use('/api/transactions', transactionsRouter);
 app.get('/api/categories', async (req, res) => { 
   res.json(await db.select().from(categories));
 });
+app.use('/api/pots', potsRouter); 
 app.listen(PORT, () => console.log(`http://localhost:${PORT}`));
