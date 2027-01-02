@@ -26,6 +26,7 @@ function Login() {
   const client = useQueryClient();
   const [show, setShow] = useState(false);
   const [typing, setTyping] = useState(false);
+  const [filled, setFilled] = useState(false);
   const login = useMutation({
     mutationFn: (body) => api('/api/auth/login', 'POST', body),
     onSuccess: () => client.resetQueries(),
@@ -39,7 +40,7 @@ function Login() {
   return (
     <div className="login">
       <div className="login-art">
-        <Face shy={typing && !show} />
+        <Face shy={show} />
         <h1>Your money, safe in the gullak.</h1>
       </div>
       <form className="login-card" onSubmit={submit}>
@@ -50,7 +51,8 @@ function Login() {
         <label htmlFor="password">Password</label>
         <div className="password">
           <input id="password" name="password" type={show ? 'text' : 'password'} autoComplete="current-password"
-            minLength={8} required onFocus={() => setTyping(true)} onBlur={() => setTyping(false)} />
+            minLength={8} required onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
+            onChange={(e) => setFilled(e.target.value !== '')} />
           <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
         </div>
         <p role="alert">{login.error?.message}</p>
