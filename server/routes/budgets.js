@@ -60,5 +60,21 @@ router.delete('/:id', async (req, res) => {
   await db.delete(budgets).where(eq(budgets.id, Number(req.params.id)));
   res.sendStatus(204);
 });
+router.get('/latest', async (req, res) => {
+  const result = await db.execute(sql`
+    SELECT id, category_id AS "categoryId", merchant, amount, date::text AS date
+    FROM (
+      SELECT t.*, ROW_NUMBER() OVER (
+        PARTITION BY t.category_id
+        ORDER BY t.date DESC, t.id DESC
+      ) AS rn
+      FROM transactions t
+      JOIN budgets b ON b.category_id = t.category_id
+    ) ranked
+    WHERE rn <= 3
+    ORDER BY category_id, rn
+  `);
+  res.json(result.rows);
+});
 
 export default router;
