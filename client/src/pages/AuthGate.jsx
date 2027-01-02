@@ -25,10 +25,9 @@ function Face({ shy }) {
 function Login() {
   const client = useQueryClient();
   const [show, setShow] = useState(false);
-  const [typing, setTyping] = useState(false);
-  const [filled, setFilled] = useState(false);
+  const [isNew, setIsNew] = useState(false);
   const login = useMutation({
-    mutationFn: (body) => api('/api/auth/login', 'POST', body),
+    mutationFn: (body) => api(`/api/auth/${isNew ? 'signup' : 'login'}`, 'POST', body),
     onSuccess: () => client.resetQueries(),
   });
 
@@ -44,21 +43,22 @@ function Login() {
         <h1>Your money, safe in the gullak.</h1>
       </div>
       <form className="login-card" onSubmit={submit}>
-        <h2>Welcome back</h2>
+        <h2>{isNew ? 'Create account' : 'Welcome back'}</h2>
         <label>Email
           <input name="email" type="email" autoComplete="email" required />
         </label>
         <label htmlFor="password">Password</label>
         <div className="password">
-          <input id="password" name="password" type={show ? 'text' : 'password'} autoComplete="current-password"
-            minLength={8} required onFocus={() => setTyping(true)} onBlur={() => setTyping(false)}
-            onChange={(e) => setFilled(e.target.value !== '')} />
+          <input id="password" name="password" type={show ? 'text' : 'password'} autoComplete={isNew ? 'new-password' : 'current-password'}
+            minLength={8} maxLength={72} required />
           <button type="button" aria-pressed={show} onClick={() => setShow(!show)}>{show ? 'Hide' : 'Show'}</button>
         </div>
         <p role="alert">{login.error?.message}</p>
-        <button className="primary" disabled={login.isPending}>{login.isPending ? 'Logging in...' : 'Log in'}</button>
+        <button className="primary" disabled={login.isPending}>{login.isPending ? 'Please wait...' : isNew ? 'Sign up' : 'Log in'}</button>
         <button type="button" disabled>Continue with Google (coming soon)</button>
-        <button type="button" disabled>Create account (coming soon)</button>
+        <button type="button" onClick={() => { setIsNew(!isNew); login.reset(); }}>
+          {isNew ? 'I already have an account' : 'Create account'}
+        </button>
       </form>
     </div>
   );

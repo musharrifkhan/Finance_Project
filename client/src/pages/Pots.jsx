@@ -7,7 +7,7 @@ const toPaise = (value) => Math.round(Number(value) * 100);
 export default function Pots() {
   const client = useQueryClient();
   const [amounts, setAmounts] = useState({});
-  const { data } = useQuery({ queryKey: ['pots'], queryFn: () => api('/api/pots') });
+  const { data, error } = useQuery({ queryKey: ['pots'], queryFn: () => api('/api/pots') });
 
   const action = useMutation({
     mutationFn: ({ url, method, body }) => api(url, method, body),
@@ -31,6 +31,7 @@ export default function Pots() {
     const target = window.prompt('Target (₹)', p.target / 100);
     if (name && target) action.mutate({ url: `/api/pots/${p.id}`, method: 'PUT', body: { name, target: toPaise(target) } });
   };
+  if (error) return <main><h1>Saving Pots</h1><p>{error.message}</p></main>;
 
   if (!data) return <p>Loading...</p>;
 
