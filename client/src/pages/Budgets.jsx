@@ -27,7 +27,10 @@ export default function Budgets() {
     queryKey: ['categories'],
     queryFn: () => api('/api/categories'),
   });
-
+  const { data: latest = [] } = useQuery({
+  queryKey: ['budgets', 'latest'],
+  queryFn: () => api('/api/budgets/latest'),
+});
   const refresh = () => client.invalidateQueries({ queryKey: ['budgets'] });
   const clear = () => { setEditId(null); reset(empty); };
 
@@ -71,6 +74,14 @@ export default function Budgets() {
             {b.spent > b.limitAmount && ' ⚠️ Over budget'}
           </p>
           <progress value={b.spent} max={b.limitAmount} />
+          <h3>Latest transactions</h3>
+<ul>
+  {latest
+    .filter((t) => t.categoryId === b.categoryId)
+    .map((t) => (
+      <li key={t.id}>{t.date}: {t.merchant}, ₹{(t.amount / 100).toFixed(2)}</li>
+    ))}
+</ul>
           <button onClick={() => { setEditId(b.id); reset({ categoryId: b.categoryId, limit: b.limitAmount / 100 }); }}>Edit</button>
           <button onClick={() => window.confirm('Delete budget?') && remove.mutate(b.id)}>Delete</button>
         </section>
