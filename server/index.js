@@ -8,9 +8,14 @@ import overviewRouter from './routes/overview.js';
 import { db } from './db/index.js';          
 import { categories } from './db/schema.js';
 import addRouter from './routes/addTransaction.js';
+import cookieParser from 'cookie-parser';
+import authRouter, { requireAuth } from './routes/auth.js';
 const app = express();
 const PORT = 3001; 
 app.use(express.json()); 
+app.use(cookieParser());
+app.use('/api/auth', authRouter);
+app.use('/api', requireAuth); 
 app.get('/api/health', (req, res) => {
   res.json({ message: 'Server is running' });
 });
