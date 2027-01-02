@@ -28,7 +28,7 @@ router.post('/import', async (req, res) => {
   }
 
   const summary = await db.transaction(async (tx) => {
-    const [account] = await tx.select().from(accounts).orderBy(asc(accounts.id)).limit(1).for('update');
+    const [account] = await tx.select().from(accounts).where(eq(accounts.userId, req.userId)).orderBy(asc(accounts.id)).limit(1).for('update');
     const cats = await tx.select().from(categories).where(eq(categories.userId, account.userId));
     const ids = new Map(cats.map((c) => [c.name.toLowerCase(), c.id]));
 
@@ -69,6 +69,7 @@ router.get('/export', async (req, res) => {
     .select({ date: transactions.date, merchant: transactions.merchant, category: categories.name, amount: transactions.amount })
     .from(transactions)
     .innerJoin(categories, eq(transactions.categoryId, categories.id))
+    .where(eq(categories.userId, req.userId))
     .orderBy(asc(transactions.date));
 
   const lines = rows.map((r) => [r.date, cell(r.merchant), cell(r.category), (r.amount / 100).toFixed(2)].join(','));
