@@ -1,0 +1,14 @@
+.login { min-height: 100vh; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 56px; padding: 24px; }
+.login-art { max-width: 420px; text-align: center; }
+.login-art h1 { font-size: clamp(34px, 5vw, 56px); }
+.face { width: min(280px, 70vw); }
+.login .login-card { display: flex; flex-direction: column; gap: 10px; width: min(400px, 100%); margin: 0; padding: 32px; }
+.login-card h2 { margin: 0; font-size: 32px; }
+.login-card input { width: 100%; margin: 4px 0 0; }
+.login-card button { margin: 0; }
+.login-card p { margin: 0; min-height: 22px; color: #b3321b; }
+.password { position: relative; }
+.password input { padding-right: 90px; }
+.password button { position: absolute; right: 6px; top: 50%; translate: 0 -50%; margin-top: 2px; padding: 4px 12px; box-shadow: none; }
+.password button:active { transform: none; }
+.login-card .primary { background: var(--ink); color: #fff; box-shadow: 3px 3px 0 var(--sun); }
