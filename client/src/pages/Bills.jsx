@@ -40,7 +40,7 @@ export default function Bills() {
       <form onSubmit={add}>
         <input name="billName" aria-label="Bill name" placeholder="Bill name" required />
         <input name="amount" type="number" min="1" step="0.01" aria-label="Amount" placeholder="Amount (₹)" required />
-        <input name="dueDay" type="number" min="1" max="31" aria-label="Due day" placeholder="Due day (1-31)" required />
+        <input name="dueDay" type="number" min="1" max="31" aria-label="Due day" placeholder="Due day (1-31)" style={{ width: 180 }} required />
         <button disabled={action.isPending}>Add bill</button>
         <p>{action.error?.message}</p>
       </form>
