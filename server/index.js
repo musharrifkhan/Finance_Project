@@ -10,6 +10,7 @@ import { categories } from './db/schema.js';
 import addRouter from './routes/addTransaction.js';
 import cookieParser from 'cookie-parser';
 import authRouter, { requireAuth } from './routes/auth.js';
+import { eq } from 'drizzle-orm';
 const app = express();
 const PORT = 3001; 
 app.use(express.json()); 
@@ -23,8 +24,8 @@ app.get('/api/about', (req, res) => {
   res.json({ name: 'Your Name', project: 'Finance Manager' });
 });
 app.use('/api/transactions', transactionsRouter); 
-app.get('/api/categories', async (req, res) => { 
-  res.json(await db.select().from(categories));
+app.get('/api/categories', async (req, res) => {
+  res.json(await db.select().from(categories).where(eq(categories.userId, req.userId)));
 });
 app.use('/api/pots', potsRouter); 
 app.use('/api/overview', overviewRouter); 
