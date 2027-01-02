@@ -13,6 +13,7 @@ import path from 'node:path';
 import rateLimit from 'express-rate-limit';
 import authRouter, { requireAuth } from './routes/auth.js';
 import { eq } from 'drizzle-orm';
+import budgetsRouter from './routes/budgets.js'; // top pe, baaki imports ke saath
 const app = express();
 const PORT = process.env.PORT || 3001;
 app.set('trust proxy', 1);
@@ -35,7 +36,8 @@ app.use('/api/pots', potsRouter);
 app.use('/api/overview', overviewRouter); 
 app.use('/api/bills', billsRouter);  
 app.use('/api/csv', csvRouter); 
-app.use('/api/add', addRouter);      
+app.use('/api/add', addRouter); 
+app.use('/api/budgets', budgetsRouter); // app.use('/api/pots', ...) ke paas     
 const dist = path.join(import.meta.dirname, '../client/dist');
 app.use(express.static(dist));
 app.use((req, res, next) => {
