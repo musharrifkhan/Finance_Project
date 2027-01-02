@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useQuery, keepPreviousData } from '@tanstack/react-query';
-
+import AddTransaction from './AddTransaction.jsx';
 async function getJSON(url) {
   const res = await fetch(url);
   if (!res.ok) throw new Error('Request failed');
@@ -29,6 +29,7 @@ export default function Transactions() {
   return (
     <main>
       <h1>Transactions</h1>
+      <AddTransaction />      
       <input aria-label="Search" placeholder="Search merchant" value={filters.search} onChange={update('search')} />
       <select aria-label="Category" value={filters.category} onChange={update('category')}>
         <option value="">All categories</option>
